@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B0F64BC17EB24BEDB03D1F5F = {isa = PBXBuildFile; fileRef = 85793987DE034F73BBFD5C25; };
 		6F41F59F1B9E746500BA6D31 /* FunctionType.m in Sources */ = {isa = PBXBuildFile; fileRef = 6F41F59E1B9E746500BA6D31 /* FunctionType.m */; };
 		6F41F5A11B9E757000BA6D31 /* yuyueguahao.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F41F5A01B9E757000BA6D31 /* yuyueguahao.png */; };
 		6F41F5A31B9E758000BA6D31 /* yishengzixun.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F41F5A21B9E758000BA6D31 /* yishengzixun.png */; };
@@ -108,6 +109,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		85793987DE034F73BBFD5C25 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Mobile Medical Treatment/AppCoordinator.m"; sourceTree = SOURCE_ROOT; };
+		24354B4D99AB4E14BB42C858 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Mobile Medical Treatment/AppCoordinator.h"; sourceTree = SOURCE_ROOT; };
 		6F41F59D1B9E746500BA6D31 /* FunctionType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionType.h; sourceTree = "<group>"; };
 		6F41F59E1B9E746500BA6D31 /* FunctionType.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionType.m; sourceTree = "<group>"; };
 		6F41F5A01B9E757000BA6D31 /* yuyueguahao.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = yuyueguahao.png; sourceTree = "<group>"; };
@@ -239,6 +242,8 @@
 		6FBEEBE01B9BDFF400D5D258 = {
 			isa = PBXGroup;
 			children = (
+				85793987DE034F73BBFD5C25,
+				24354B4D99AB4E14BB42C858,
 				6FC693471BA2BDF80023F83D /* QuartzCore.framework */,
 				6FBEEBEB1B9BDFF400D5D258 /* Mobile Medical Treatment */,
 				6FBEEC051B9BDFF500D5D258 /* Mobile Medical TreatmentTests */,
@@ -572,6 +577,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B0F64BC17EB24BEDB03D1F5F,
 				6FBEEC311B9C310F00D5D258 /* ConsultViewController.m in Sources */,
 				6F7006371BA1817A00663620 /* ChangePasswordViewController.m in Sources */,
 				6FBEEC2C1B9C30D300D5D258 /* HospitalRegisterViewController.m in Sources */,

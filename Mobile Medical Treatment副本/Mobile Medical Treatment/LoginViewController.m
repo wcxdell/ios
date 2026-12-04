@@ -38,6 +38,8 @@
     
     UIImageView *passwordImageView = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"psw1.png"]];
     passwordImageView.frame = CGRectMake(0, 0, 30, 30);
+    self.passwordTextField.secureTextEntry = YES;
+    self.passwordTextField.autocorrectionType = UITextAutocorrectionTypeNo;
     self.passwordTextField.leftView = passwordImageView;
     self.passwordTextField.leftViewMode = UITextFieldViewModeAlways;
     
@@ -50,11 +52,13 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
+    [super viewWillDisappear:animated];
     self.navigationController.navigationBarHidden = NO;
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
+    [super viewWillAppear:animated];
     self.navigationController.navigationBarHidden = YES;
 }
 
@@ -99,6 +103,9 @@
 - (IBAction)login:(id)sender {
 //    MainViewController *mainViewController = [[MainViewController alloc]init];
 //    [self.navigationController pushViewController:mainViewController animated:YES];
+    [self.view endEditing:YES];
+    self.passwordTextField.text = nil;
+    // Prototype navigation only; connect a real authentication service before production.
     [(AppDelegate *)[UIApplication sharedApplication].delegate loginSuccessfulCompleteBlock:^{
         
     }];

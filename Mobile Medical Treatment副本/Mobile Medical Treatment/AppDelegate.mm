@@ -7,6 +7,7 @@
 //
 
 #import "AppDelegate.h"
+#import "AppCoordinator.h"
 #import "LoginViewController.h"
 #import "FirstPageViewController.h"
 #import "HospitalRegisterViewController.h"
@@ -25,6 +26,7 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
+    if (!self.window) self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     LoginViewController *loginViewController = [[LoginViewController alloc]initWithNibName:@"LoginViewController" bundle:nil];
     self.navigationController = [[UINavigationController alloc]initWithRootViewController:loginViewController];
     self.window.rootViewController = self.navigationController;
@@ -97,46 +99,13 @@
 - (void)loginSuccessfulCompleteBlock:(void (^) (void))block
 {
     [self fillViews:0];
+    if (block) block();
 }
 
 - (void)fillViews:(NSInteger)i
 {
-    //根界面
-    if (!_tabBar) {
-        _tabBar = [[UITabBarController alloc] init];
-    }
-    
-    float tabbarHeight = _tabBar.tabBar.frame.size.height - 17;
-    UIImage *Image1_1 = [self reSizeImage:[UIImage imageNamed:@"tab_mainservice_gray"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UIImage *Image1_2 = [self reSizeImage:[UIImage imageNamed:@"tab_mainservice_blue"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UINavigationController *first = [[UINavigationController alloc] initWithRootViewController:[[FirstPageViewController alloc] initWithNibName:@"FirstPageViewController" bundle:nil]];
-    first.tabBarItem = [self itemWithTitle:@"首页" image:Image1_1 selectedImage:Image1_2];
-    
-    UIImage *Image2_1 = [self reSizeImage:[UIImage imageNamed:@"tab_guahao_icon_gray"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UIImage *Image2_2 = [self reSizeImage:[UIImage imageNamed:@"tab_guahao_icon_blue"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UINavigationController *second = [[UINavigationController alloc] initWithRootViewController:[[HospitalRegisterViewController alloc] initWithNibName:@"HospitalRegisterViewController" bundle:nil]];
-    second.tabBarItem = [self itemWithTitle:@"挂号" image:Image2_1 selectedImage:Image2_2];
-    
-    UIImage *Image3_1 = [self reSizeImage:[UIImage imageNamed:@"ask_white"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UIImage *Image3_2 = [self reSizeImage:[UIImage imageNamed:@"ask_blue"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UINavigationController *three = [[UINavigationController alloc] initWithRootViewController:[[ConsultViewController alloc] initWithNibName:@"ConsultViewController" bundle:nil]];
-    three.tabBarItem = [self itemWithTitle:@"咨询" image:Image3_1 selectedImage:Image3_2];
-    
-    UIImage *Image4_1 = [self reSizeImage:[UIImage imageNamed:@"friend_gray"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UIImage *Image4_2 = [self reSizeImage:[UIImage imageNamed:@"friend_green"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UINavigationController *four = [[UINavigationController alloc] initWithRootViewController:[[FriendsViewController alloc] initWithNibName:@"FriendsViewController" bundle:nil]];
-    four.tabBarItem = [self itemWithTitle:@"友圈" image:Image4_1 selectedImage:Image4_2];
-    
-    UIImage *Image5_1 = [self reSizeImage:[UIImage imageNamed:@"me_white"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UIImage *Image5_2 = [self reSizeImage:[UIImage imageNamed:@"me_blue"] toSize:CGSizeMake(tabbarHeight, tabbarHeight)];
-    UINavigationController *five = [[UINavigationController alloc] initWithRootViewController:[[AboutMyViewController alloc] initWithNibName:@"AboutMyViewController" bundle:nil]];
-    five.tabBarItem = [self itemWithTitle:@"我的" image:Image5_1 selectedImage:Image5_2];
-    
-    //[_tabBar.tabBarItem setImageInsets:UIEdgeInsetsMake(10, 0, -10, 0)];
-    [_tabBar setViewControllers:@[first, second, three, four, five]];
-    [_tabBar setSelectedIndex:i];
-    [self.window setRootViewController:_tabBar];
-    
+    self.tabBar = [AppCoordinator mainInterfaceWithSelectedIndex:i < 0 ? 0 : (NSUInteger)i];
+    self.window.rootViewController = self.tabBar;
 }
 
 - (UIImage *)reSizeImage:(UIImage *)image toSize:(CGSize)reSize
